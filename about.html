@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About The Author | WORKING TITLE</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <!-- wavy halftone filter (invisible, used by the CSS) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <filter id="halftone-wave">
+            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.006" numOctaves="1" seed="3"/>
+            <feDisplacementMap in="SourceGraphic" scale="90"/>
+        </filter>
+    </svg>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">Website Title</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropbtn">MENU ▾</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="research.html">All Research</a></li>
+                        <li><a href="discussions.html">Leave a Note</a></li>
+                        <li><a href="about.html">About The Author</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">PLAYER 1</h1>
+            <p class="page-intro">About the author.</p>
+        </div>
+
+        <!-- ===== PLAYER CARD ===== -->
+        <section class="pixel-box player-card">
+
+            <div class="player-avatar">
+                <!-- When you have a picture, delete the placeholder <div>
+                     and use this instead:
+                <img src="../images/site/avatar.png" alt="DESCRIBE YOUR PICTURE">
+                -->
+                <div class="avatar-placeholder" aria-hidden="true">?</div>
+            </div>
+
+            <div class="player-info">
+                <p class="player-name">YOUR NAME</p>
+                <p class="player-class">YOUR "CLASS" (e.g. Student · Developer · Researcher)</p>
+
+                <dl class="player-stats">
+                    <div>
+                        <dt>Playing since</dt>
+                        <dd>2011</dd>
+                    </div>
+                    <div>
+                        <dt>Main game</dt>
+                        <dd><cite>Minecraft</cite></dd>
+                    </div>
+                    <div>
+                        <dt>Currently playing</dt>
+                        <dd>GAME NAME</dd>
+                    </div>
+                    <div>
+                        <dt>Favorite genre</dt>
+                        <dd>GENRE</dd>
+                    </div>
+                </dl>
+            </div>
+
+        </section>
+
+        <!-- ===== BIO ===== -->
+        <section class="pixel-box">
+            <h2>Hi, I'm ____!</h2>
+            <div class="about-text">
+                <p>Write a few sentences about yourself here: who you are, what you're studying,
+                    and how you got into games.</p>
+                <p>Then add why you made this site, and what kinds of research you want to write about.</p>
+            </div>
+        </section>
+
+        <!-- ===== ACHIEVEMENTS ===== -->
+        <section class="pixel-box">
+            <h2>Achievements Unlocked</h2>
+            <ul class="achievements">
+                <li>
+                    <span class="trophy" aria-hidden="true">★</span>
+                    <span><strong>First Article</strong> Published <cite>A World That Never Ends</cite></span>
+                </li>
+                <li>
+                    <span class="trophy" aria-hidden="true">★</span>
+                    <span><strong>Built From Scratch</strong> Coded this whole site in HTML, CSS &amp; JavaScript</span>
+                </li>
+                <li>
+                    <span class="trophy" aria-hidden="true">★</span>
+                    <span><strong>ACHIEVEMENT NAME</strong> Short description</span>
+                </li>
+                <li class="locked">
+                    <span class="trophy" aria-hidden="true">🔒</span>
+                    <span><strong>Coming Soon</strong> Publish the loot box research</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ===== SAY HI ===== -->
+        <a href="../discussions.html" class="pixel-box discuss-box">
+            <span class="discuss-title">Want to say hi? ▶ Leave a note!</span>
+            <span class="discuss-desc">Feedback, thoughts, or questions are always welcome.</span>
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <div class="tetris-strip" aria-hidden="true"></div>
+        <p>Made with love (and a lot of passion for video games) by Asli Oktay</p>
+    </footer>
+
+</body>
+</html>
