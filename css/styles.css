@@ -4,25 +4,39 @@
    with Pac-Man / Tetris accent colors
    ========================================== */
 :root {
-  --screen:     #07080d;  /* arcade-screen black */
-  --panel:      #0e1118;  /* boxes */
-  --panel-edge: #1b2130;  /* subtle edges */
-  --neon:       #8dff4f;  /* main glowing green */
-  --neon-dim:   #3f7a2a;  /* darker green for borders */
-  --text:       #e8ffe0;  /* soft greenish white */
-  --muted:      #8fa79a;  /* quieter text */
+  /* backgrounds */
+  --screen:     #140a0c;  /* deep arcade red-black */
+  --panel:      #1f1114;  /* boxes */
+  --panel-edge: #3a1d22;  /* subtle edges */
+  --read-bg:    #1a0f11;  /* calm background behind long text */
+
+  /* main accent (was neon green) */
+  --neon:       #ff5f56;  /* arcade red */
+  --neon-dim:   #7a2e33;  /* darker red for borders */
+  --glow-rgb:   255, 95, 86;  /* same red, used for glows */
+
+  /* text */
+  --text:       #eadccb;  /* warm cream, softer than pure white */
+  --muted:      #b39a92;  /* quieter text */
 
   /* arcade accent colors */
-  --pac:    #ffe600;  /* Pac-Man yellow */
-  --ghost:  #ff6ec7;  /* pink ghost */
-  --cyan:   #2ee6ff;  /* Tetris I-block */
+  --pac:    #ffcc4d;  /* Pac-Man yellow, a bit warmer */
+  --ghost:  #ff8fc8;  /* pink ghost */
+  --cyan:   #ffb38a;  /* links (soft peach) */
   --red:    #ff4b4b;
   --orange: #ff9a2e;
   --purple: #b25bff;
+  --tetris-cyan:  #2ee6ff;
+  --tetris-green: #8dff4f;
 
   --font-pixel: "Press Start 2P", monospace;
   --font-retro: "VT323", monospace;
-  --font-body:  "Space Mono", monospace;
+  --font-body:  "Space Mono", monospace;          /* short UI text */
+  --font-read:  "Atkinson Hyperlegible", sans-serif; /* long reading text */
+}
+
+html {
+  scroll-behavior: smooth;   /* smooth jumps when clicking citations */
 }
 
 /* ==========================================
@@ -41,8 +55,8 @@ body {
   background-color: var(--screen);
   /* faint grid, like a Tetris board */
   background-image:
-    linear-gradient(rgba(141, 255, 79, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(141, 255, 79, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(var(--glow-rgb), 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--glow-rgb), 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
   background-attachment: fixed;
   color: var(--text);
@@ -103,7 +117,7 @@ body::before {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    rgba(141, 255, 79, 0.22) 1.6px,
+    rgba(var(--glow-rgb), 0.16) 1.6px,
     transparent 2.2px
   );
   background-size: 10px 10px;
@@ -123,7 +137,7 @@ body::after {
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(0, 0, 0, 0.18) 3px
+    rgba(0, 0, 0, 0.08) 3px
   );
 }
 
@@ -147,7 +161,7 @@ body::after {
   font-size: 0.9rem;
   color: var(--neon);
   text-decoration: none;
-  text-shadow: 0 0 8px rgba(141, 255, 79, 0.6);
+  text-shadow: 0 0 8px rgba(var(--glow-rgb), 0.6);
 }
 
 .nav-links {
@@ -205,7 +219,7 @@ body::after {
 }
 
 .dropdown-menu a:hover {
-  background: #16200f;
+  background: rgba(var(--glow-rgb), 0.15);
   color: var(--neon);
 }
 
@@ -231,7 +245,7 @@ body::after {
   border: 4px solid var(--neon-dim);
   box-shadow:
     0 0 0 4px var(--screen),
-    0 0 18px rgba(141, 255, 79, 0.15);
+    0 0 18px rgba(var(--glow-rgb), 0.15);
   padding: 24px 28px;
   margin-bottom: 32px;
 }
@@ -259,7 +273,7 @@ body::after {
   color: var(--neon);
   text-shadow:
     4px 4px 0 var(--ghost),
-    0 0 18px rgba(141, 255, 79, 0.7);
+    0 0 18px rgba(var(--glow-rgb), 0.7);
 }
 
 /* wraps the title so the splash sticks to its corner */
@@ -350,7 +364,7 @@ body::after {
 }
 
 /* ==========================================
-   LEVEL SELECT (research page)
+   ARTICLE SELECT (level select)
    ========================================== */
 /* page heading, like "LEVEL SELECT" */
 .page-header {
@@ -364,7 +378,7 @@ body::after {
   color: var(--pac);
   text-shadow:
     4px 4px 0 var(--ghost),
-    0 0 18px rgba(255, 230, 0, 0.5);
+    0 0 18px rgba(255, 204, 77, 0.45);
 }
 
 .page-intro {
@@ -372,6 +386,11 @@ body::after {
   font-family: var(--font-retro);
   font-size: 1.5rem;
   color: var(--muted);
+}
+
+.select-title {
+  text-align: center;
+  color: var(--pac);
 }
 
 .world-slot {
@@ -390,7 +409,7 @@ body::after {
 .world-slot:hover,
 .world-slot:focus {
   border-color: var(--neon);
-  box-shadow: 0 0 16px rgba(141, 255, 79, 0.35);
+  box-shadow: 0 0 16px rgba(var(--glow-rgb), 0.35);
   color: var(--text);
 }
 
@@ -450,6 +469,144 @@ body::after {
 }
 
 /* ==========================================
+   ARTICLE PAGES
+   ========================================== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-family: var(--font-retro);
+  font-size: 1.4rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--pac);
+}
+
+.article-header {
+  margin-bottom: 28px;
+}
+
+.article-title {
+  margin: 8px 0 12px;
+  font-size: 1.6rem;
+  color: var(--neon);
+  text-shadow:
+    3px 3px 0 var(--ghost),
+    0 0 14px rgba(var(--glow-rgb), 0.5);
+}
+
+.article-subtitle {
+  margin: 0;
+  font-family: var(--font-retro);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.article-meta {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* cover image */
+.article-banner {
+  margin: 0 0 32px;
+}
+
+.article-banner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 4px solid var(--neon-dim);
+  box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.15);
+}
+
+.article-banner figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.abstract p {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* the essay text: a calm "reading card" so the grid,
+   dots, and glow stay out from behind the words */
+.article-body {
+  margin-bottom: 48px;
+  padding: 32px 36px;
+  background: var(--read-bg);
+  border: 4px solid var(--panel-edge);
+  font-family: var(--font-read);
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+
+.article-body p {
+  margin: 0 0 1.4em;
+}
+
+.article-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* in-text citations: click to jump to the reference */
+.cite-link {
+  color: var(--cyan);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+/* references: smooth jump + highlight the one you clicked */
+.references p {
+  font-family: var(--font-read);
+  scroll-margin-top: 90px;   /* so the sticky nav doesn't cover it */
+  font-size: 0.85rem;
+  word-break: break-word;    /* long links wrap instead of overflowing */
+}
+
+.references p:target {
+  background: rgba(255, 204, 77, 0.12);
+  outline: 2px solid var(--pac);
+  outline-offset: 4px;
+}
+
+/* "join the discussion" card */
+.discuss-box {
+  display: block;
+  margin-top: 48px;
+  text-decoration: none;
+  color: var(--text);
+  text-align: center;
+}
+
+.discuss-box:hover {
+  border-color: var(--neon);
+  color: var(--text);
+}
+
+.discuss-title {
+  display: block;
+  font-family: var(--font-retro);
+  font-size: 1.8rem;
+  color: var(--pac);
+}
+
+.discuss-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ==========================================
    REFERENCES (APA hanging indent)
    ========================================== */
 .references p {
@@ -475,10 +632,10 @@ body::after {
   margin: 0 -16px 20px;
   background: repeating-linear-gradient(
     to right,
-    var(--cyan)   0 48px,
+    var(--tetris-cyan)  0 48px,
     var(--pac)    48px 96px,
     var(--purple) 96px 144px,
-    var(--neon)   144px 192px,
+    var(--tetris-green) 144px 192px,
     var(--red)    192px 240px,
     var(--orange) 240px 288px,
     var(--ghost)  288px 336px
@@ -489,6 +646,10 @@ body::after {
    LESS MOTION (accessibility)
    ========================================== */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .splash,
   .press-start,
   .pacman {
@@ -511,6 +672,15 @@ body::after {
 
   .page-title {
     font-size: 1.3rem;
+  }
+
+  .article-title {
+    font-size: 1.1rem;
+  }
+
+  .article-body {
+    padding: 20px 18px;
+    font-size: 1.05rem;
   }
 
   .splash {
