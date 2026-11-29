@@ -3,9 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard | WORKING TITLE</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <h1>Hello!</h1>
+
+    <!-- wavy halftone filter -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <filter id="halftone-wave">
+            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.006" numOctaves="1" seed="3"/>
+            <feDisplacementMap in="SourceGraphic" scale="90"/>
+        </filter>
+    </svg>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Website Title</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropbtn">Research ▾</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="research.html">All Research</a></li>
+                        <li><a href="discussions.html">Discussions &amp; Comments</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <button class="dropbtn">About Me ▾</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="about-me/about.html">About</a></li>
+                        <li><a href="about-me/contact.html">Contact</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="title-screen">
+            <p class="title-small">Welcome to...</p>
+            <div class="title-logo">
+                <h1 class="site-title">WORKING TITLE</h1>
+                <span class="splash">A digital hub!</span>
+            </div>
+            <a href="research.html" class="press-start">PRESS START</a>
+        </div>
+
+        <!-- Pac-Man eating his way across -->
+        <div class="pac-row" aria-hidden="true">
+            <div class="pacman"></div>
+        </div>
+
+        <section class="pixel-box">
+            <h2>What is this place?</h2>
+            <p>This website is a home to many video game related research and discussions. Please be respectful to
+                any shared discussions, and contact me if anything is out-of-date or needs to be looked at.</p>
+            <p>Grab a snack, pick a topic, and get comfortable!</p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="tetris-strip" aria-hidden="true"></div>
+        <p>Made with love (and a lot of passion for video games) by Asli Oktay</p>
+    </footer>
+
 </body>
 </html>

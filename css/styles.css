@@ -1,0 +1,535 @@
+/* ==========================================
+   COLORS & FONTS
+   Retro arcade: black screen, neon green,
+   with Pac-Man / Tetris accent colors
+   ========================================== */
+:root {
+  --screen:     #07080d;  /* arcade-screen black */
+  --panel:      #0e1118;  /* boxes */
+  --panel-edge: #1b2130;  /* subtle edges */
+  --neon:       #8dff4f;  /* main glowing green */
+  --neon-dim:   #3f7a2a;  /* darker green for borders */
+  --text:       #e8ffe0;  /* soft greenish white */
+  --muted:      #8fa79a;  /* quieter text */
+
+  /* arcade accent colors */
+  --pac:    #ffe600;  /* Pac-Man yellow */
+  --ghost:  #ff6ec7;  /* pink ghost */
+  --cyan:   #2ee6ff;  /* Tetris I-block */
+  --red:    #ff4b4b;
+  --orange: #ff9a2e;
+  --purple: #b25bff;
+
+  --font-pixel: "Press Start 2P", monospace;
+  --font-retro: "VT323", monospace;
+  --font-body:  "Space Mono", monospace;
+}
+
+/* ==========================================
+   BASICS
+   ========================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;  /* stops anything from causing a sideways scroll */
+  display: flex;
+  flex-direction: column;  /* lets the footer sit at the bottom on short pages */
+  min-height: 100vh;
+  background-color: var(--screen);
+  /* faint grid, like a Tetris board */
+  background-image:
+    linear-gradient(rgba(141, 255, 79, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 255, 79, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+a {
+  color: var(--cyan);
+}
+
+a:hover {
+  color: var(--pac);
+}
+
+h1 {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--neon);
+}
+
+h2, h3 {
+  font-family: var(--font-retro);
+  font-size: 2.1rem;
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--neon);
+  margin: 0 0 0.4em;
+}
+
+cite {
+  font-style: italic;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;   /* keeps content above the background effects */
+}
+
+/* ==========================================
+   BACKGROUND EFFECTS
+   ========================================== */
+
+/* wavy halftone dots, glowing green at the top */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgba(141, 255, 79, 0.22) 1.6px,
+    transparent 2.2px
+  );
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 30%, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 30%, transparent 60%);
+  filter: url(#halftone-wave);
+}
+
+/* CRT scanlines over the whole screen */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 3px
+  );
+}
+
+/* ==========================================
+   NAV BAR
+   ========================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--screen);
+  border-bottom: 4px solid var(--neon-dim);
+}
+
+.logo {
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  color: var(--neon);
+  text-decoration: none;
+  text-shadow: 0 0 8px rgba(141, 255, 79, 0.6);
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-retro);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.dropbtn:hover {
+  color: var(--pac);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 250px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 4px solid var(--neon-dim);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 8px 14px;
+  color: var(--text);
+  font-family: var(--font-retro);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+/* arcade menu cursor */
+.dropdown-menu a:hover::before {
+  content: "▶ ";
+  color: var(--pac);
+}
+
+.dropdown-menu a:hover {
+  background: #16200f;
+  color: var(--neon);
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: block;
+}
+
+/* ==========================================
+   PAGE LAYOUT
+   ========================================== */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* glowing arcade cabinet box */
+.pixel-box {
+  background: var(--panel);
+  border: 4px solid var(--neon-dim);
+  box-shadow:
+    0 0 0 4px var(--screen),
+    0 0 18px rgba(141, 255, 79, 0.15);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+}
+
+/* ==========================================
+   TITLE SCREEN
+   ========================================== */
+.title-screen {
+  position: relative;
+  width: fit-content;
+  margin: 24px auto;
+  text-align: center;
+}
+
+.title-small {
+  margin: 0;
+  font-family: var(--font-retro);
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+.site-title {
+  margin: 8px 0 0;
+  font-size: 2.4rem;
+  color: var(--neon);
+  text-shadow:
+    4px 4px 0 var(--ghost),
+    0 0 18px rgba(141, 255, 79, 0.7);
+}
+
+/* wraps the title so the splash sticks to its corner */
+.title-logo {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.splash {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-family: var(--font-retro);
+  font-size: 1.5rem;
+  color: var(--pac);
+  text-shadow: 2px 2px 0 #5a4f00;
+  white-space: nowrap;
+  transform: translate(55%, 45%) rotate(-15deg);
+  animation: splash 1s ease-in-out infinite;
+}
+
+@keyframes splash {
+  50% { transform: translate(55%, 45%) rotate(-15deg) scale(1.08); }
+}
+
+.press-start {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.press-start:hover,
+.press-start:focus {
+  color: var(--pac);
+  animation: none;   /* stops blinking when you point at it */
+}
+
+.press-start:hover::before,
+.press-start:focus::before {
+  content: "▶ ";
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ==========================================
+   PAC-MAN ROW
+   ========================================== */
+.pac-row {
+  position: relative;
+  height: 32px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  /* the little dots */
+  background-image: radial-gradient(circle, #ffd9a8 3px, transparent 3.5px);
+  background-size: 28px 32px;
+  background-position: center;
+}
+
+.pacman {
+  position: absolute;
+  top: 2px;
+  left: -40px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pac);
+  box-shadow: 0 0 0 8px var(--screen);  /* hides the dots he's "eating" */
+  animation:
+    chomp 0.3s steps(1) infinite,
+    walk 9s linear infinite;
+}
+
+@keyframes chomp {
+  0%  { clip-path: polygon(50% 50%, 100% 15%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 85%); }
+  50% { clip-path: polygon(50% 50%, 100% 48%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 52%); }
+}
+
+@keyframes walk {
+  to { left: 100%; }
+}
+
+/* ==========================================
+   LEVEL SELECT (research page)
+   ========================================== */
+/* page heading, like "LEVEL SELECT" */
+.page-header {
+  text-align: center;
+  margin: 24px 0 36px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--pac);
+  text-shadow:
+    4px 4px 0 var(--ghost),
+    0 0 18px rgba(255, 230, 0, 0.5);
+}
+
+.page-intro {
+  margin: 12px 0 0;
+  font-family: var(--font-retro);
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.world-slot {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: var(--panel);
+  border: 4px solid var(--panel-edge);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.world-slot:hover,
+.world-slot:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 16px rgba(141, 255, 79, 0.35);
+  color: var(--text);
+}
+
+/* the ▶ selector cursor on hover */
+.world-slot:hover::before,
+.world-slot:focus::before {
+  content: "▶";
+  position: absolute;
+  left: -30px;
+  color: var(--pac);
+  font-size: 1.2rem;
+}
+
+.world-thumb {
+  flex-shrink: 0;
+  width: 160px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;   /* hides the zoomed-in edges */
+  border: 4px solid var(--screen);
+  background: #1e2430;
+}
+
+.world-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, 50% 50%);
+}
+
+.world-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.world-level {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--ghost);
+}
+
+.world-name {
+  font-family: var(--font-retro);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--neon);
+}
+
+.world-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.world-desc {
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   REFERENCES (APA hanging indent)
+   ========================================== */
+.references p {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+  text-align: center;
+  padding: 0 16px 24px;
+  background: var(--screen);
+  color: var(--muted);
+  font-family: var(--font-retro);
+  font-size: 1.2rem;
+}
+
+/* a line of Tetris-colored blocks */
+.tetris-strip {
+  height: 12px;
+  margin: 0 -16px 20px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--cyan)   0 48px,
+    var(--pac)    48px 96px,
+    var(--purple) 96px 144px,
+    var(--neon)   144px 192px,
+    var(--red)    192px 240px,
+    var(--orange) 240px 288px,
+    var(--ghost)  288px 336px
+  );
+}
+
+/* ==========================================
+   LESS MOTION (accessibility)
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .press-start,
+  .pacman {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   PHONES
+   ========================================== */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .site-title {
+    font-size: 1.6rem;
+  }
+
+  .page-title {
+    font-size: 1.3rem;
+  }
+
+  .splash {
+    font-size: 1.1rem;
+    transform: translate(20%, 80%) rotate(-12deg);
+    animation: none;
+  }
+
+  .dropdown-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .world-thumb {
+    width: 100px;
+  }
+
+  .world-slot:hover::before,
+  .world-slot:focus::before {
+    display: none;
+  }
+}

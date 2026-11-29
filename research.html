@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Research | WORKING TITLE</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- wavy halftone filter (invisible, used by the CSS) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <filter id="halftone-wave">
+            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.006" numOctaves="1" seed="3"/>
+            <feDisplacementMap in="SourceGraphic" scale="90"/>
+        </filter>
+    </svg>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Website Title</a>
+
+        <nav>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <button class="dropbtn">Research ▾</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="research.html">All Research</a></li>
+                        <li><a href="discussions.html">Discussions &amp; Comments</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <button class="dropbtn">About Me ▾</button>
+                    <ul class="dropdown-menu">
+                        <li><a href="about-me/about.html">About</a></li>
+                        <li><a href="about-me/contact.html">Contact</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">LEVEL SELECT</h1>
+            <p class="page-intro">Choose an article to begin.</p>
+        </div>
+
+        <!-- Pac-Man eating his way across -->
+        <div class="pac-row" aria-hidden="true">
+            <div class="pacman"></div>
+        </div>
+
+        <a class="world-slot" href="research/minecraft.html">
+            <div class="world-thumb" style="--zoom: 1.4; --focus: 62% 45%;">
+                <img src="images/minecraft/cover-mc.jpg" alt="A pink cherry blossom house glowing at night in my Minecraft world">
+            </div>
+            <div class="world-info">
+                <span class="world-level">LEVEL 01</span>
+                <span class="world-name">A World That Never Ends</span>
+                <span class="world-meta">Research - <cite>Minecraft</cite> (Nov 2026)</span>
+                <span class="world-desc">Why do we keep building in a world that never ends?</span>
+            </div>
+        </a>
+
+        <a class="world-slot" href="research/lootboxes.html">
+            <div class="world-thumb" style="--zoom: 1.5; --focus: 70% 45%;">
+                <img src="images/lootboxes/cover-lb.jpg" alt="Close-up of glowing red slot machine reels in a dimly lit arcade">
+            </div>
+            <div class="world-info">
+                <span class="world-level">LEVEL 02</span>
+                <span class="world-name">Loot Boxes</span>
+                <span class="world-meta">Research - Coming soon</span>
+                <span class="world-desc">Generating world…</span>
+            </div>
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <div class="tetris-strip" aria-hidden="true"></div>
+        <p>Made with love (and a lot of passion for video games) by Asli Oktay</p>
+    </footer>
+
+</body>
+</html>
