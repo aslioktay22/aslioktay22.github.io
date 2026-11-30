@@ -46,3 +46,38 @@ if (noteForm) {
     noteForm.hidden = false;
   });
 }
+
+/* ==========================================
+   GALLERY: click a picture to see it bigger
+   ========================================== */
+const lightbox = document.getElementById("lightbox");
+
+if (lightbox) {
+  const bigImg = document.getElementById("lightbox-img");
+  const bigCaption = document.getElementById("lightbox-caption");
+
+  document.querySelectorAll(".gallery-open").forEach((button) => {
+    button.addEventListener("click", () => {
+      const img = button.querySelector("img");
+      const caption = button.closest("figure").querySelector("figcaption");
+
+      bigImg.src = img.src;
+      bigImg.alt = img.alt;
+      bigCaption.textContent = caption ? caption.textContent : "";
+      lightbox.showModal();
+    });
+  });
+
+  // close with the ✕ button
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => {
+    lightbox.close();
+  });
+
+  // close by clicking the dark area around the picture
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      lightbox.close();
+    }
+  });
+  // (the Esc key closes it automatically)
+}

@@ -121,10 +121,82 @@
 
             <p id="ref-wulf">Wulf, T., Bowman, N. D., Rieger, D., Velez, J. A., &amp; Breuer, J. (2018). Video games as time machines: Video game nostalgia and the success of retro gaming. <i>Media and Communication, 6</i>(2), 60–68. <a href="https://doi.org/10.17645/mac.v6i2.1317">https://doi.org/10.17645/mac.v6i2.1317</a></p>
             </section>
+            
+            <!-- ===== GALLERY ===== -->
+            <section class="gallery" id="gallery">
+                <h2>Saved Memories</h2>
+                <p class="gallery-intro">A few moments from my own time in <cite>Minecraft</cite>. Click a picture to see it bigger!</p>
+
+                <div class="gallery-grid">
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic1.png" alt="DESCRIBE PICTURE 1" loading="lazy">
+                        </button>
+                        <figcaption>First house in the making (2025)</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic2.png" alt="DESCRIBE PICTURE 2" loading="lazy">
+                        </button>
+                        <figcaption>On a journey in the End Cities (2026)</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic3.png" alt="DESCRIBE PICTURE 3" loading="lazy">
+                        </button>
+                        <figcaption>Defeated an Ocean Monument with teamwork (2025)</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic4.png" alt="DESCRIBE PICTURE 4" loading="lazy">
+                        </button>
+                        <figcaption>A section from our journal in the game for New Year's Eve (2025)</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic5.png" alt="DESCRIBE PICTURE 4" loading="lazy">
+                        </button>
+                        <figcaption>Exploring <cite>Minecraft: Java Edition</cite> with mods (2026)</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic6.png" alt="DESCRIBE PICTURE 4" loading="lazy">
+                        </button>
+                        <figcaption>Re-building a house (2025)</figcaption>
+                    </figure>
+
+                        <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic7.png" alt="DESCRIBE PICTURE 4" loading="lazy">
+                        </button>
+                        <figcaption>Celebration of a popular server called <cite>The Hive</cite> in New Year's Eve (2021)</figcaption>
+                    </figure>
+
+                        <figure class="gallery-item">
+                        <button type="button" class="gallery-open">
+                            <img src="../images/minecraft/mc_pic8.png" alt="DESCRIBE PICTURE 4" loading="lazy">
+                        </button>
+                        <figcaption>Menu screen of an older <cite>Minecraft</cite> version 
+                            from <cite>XBOX: 360 Edition</cite> (2014)</figcaption>
+                    </figure>
+
+                </div>
+            </section>
+
+            <!-- ===== BIG PICTURE VIEWER (opens when you click a picture) ===== -->
+            <dialog class="lightbox" id="lightbox">
+                <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+                <img id="lightbox-img" src="" alt="">
+                <p id="lightbox-caption"></p>
+            </dialog>
 
         </article>
-
-        <!-- ===== GALLERY SECTION FOR MULTIMEDIA PART? ===== -->
 
         <!-- ===== DISCUSSION LINK ===== -->
         <a href="../discussions.html" class="pixel-box discuss-box">
@@ -138,6 +210,8 @@
         <div class="tetris-strip" aria-hidden="true"></div>
         <p>Made with love (and a lot of passion for video games) by Asli Oktay</p>
     </footer>
+
+    <script src="../js/script.js"></script>
 
 </body>
 </html>

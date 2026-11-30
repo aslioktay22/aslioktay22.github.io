@@ -831,6 +831,197 @@ body::after {
   border-color: var(--muted);
 }
 
+
+/* ==========================================
+   GALLERY (article pages)
+   ========================================== */
+.gallery {
+  margin-top: 56px;
+}
+
+.gallery-intro {
+  margin: 0 0 24px;
+  font-family: var(--font-read);
+  color: var(--muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  margin: 0;
+  padding: 10px 10px 8px;
+  background: var(--panel);
+  border: 4px solid var(--panel-edge);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-within {
+  border-color: var(--neon);
+  transform: translateY(-4px) rotate(-0.5deg);
+}
+
+/* the picture is a button so keyboards can open it too */
+.gallery-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.gallery-open img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  margin-top: 8px;
+  font-family: var(--font-retro);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* big picture viewer */
+.lightbox {
+  max-width: min(92vw, 1100px);
+  padding: 16px;
+  background: var(--panel);
+  border: 4px solid var(--neon);
+  box-shadow: 0 0 30px rgba(var(--glow-rgb), 0.35);
+  color: var(--text);
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 4, 6, 0.85);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto;
+}
+
+.lightbox p {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--font-retro);
+  font-size: 1.5rem;
+}
+
+.lightbox-close {
+  display: block;
+  margin: 0 0 10px auto;
+  padding: 4px 12px;
+  background: var(--neon);
+  border: none;
+  color: var(--screen);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--pac);
+}
+
+
+/* ==========================================
+   404 "GAME OVER" PAGE
+   ========================================== */
+.game-over {
+  padding: 48px 0 24px;
+  text-align: center;
+}
+
+.error-code {
+  margin: 0;
+  font-family: var(--font-retro);
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  color: var(--muted);
+}
+
+.game-over-title {
+  margin: 12px 0 20px;
+  font-size: 3rem;
+  line-height: 1.3;
+  color: var(--neon);
+  text-shadow:
+    5px 5px 0 var(--screen),
+    0 0 24px rgba(var(--glow-rgb), 0.7);
+  animation: flicker 2.5s steps(1) infinite;
+}
+
+/* a quick CRT flicker every few seconds */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92%      { opacity: 0.4; }
+  94%      { opacity: 1; }
+  96%      { opacity: 0.6; }
+}
+
+.death-message {
+  margin: 0;
+  font-family: var(--font-retro);
+  font-size: 1.9rem;
+  color: var(--text);
+}
+
+.game-over-text {
+  max-width: 460px;
+  margin: 12px auto 0;
+  font-family: var(--font-read);
+  color: var(--muted);
+}
+
+.score {
+  margin: 28px 0 0;
+  font-family: var(--font-retro);
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.score span {
+  color: var(--pac);
+}
+
+.game-over-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.game-over-buttons .pixel-button {
+  margin-top: 0;
+  min-width: 200px;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* the second, quieter button */
+.pixel-button.secondary {
+  background: var(--panel-edge);
+  color: var(--text);
+}
+
+.pixel-button.secondary:hover,
+.pixel-button.secondary:focus {
+  background: var(--pac);
+  color: var(--screen);
+}
+
 /* ==========================================
    REFERENCES (APA hanging indent)
    ========================================== */
