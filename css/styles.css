@@ -296,11 +296,6 @@ body::after {
   text-shadow: 2px 2px 0 #5a4f00;
   white-space: nowrap;
   transform: translate(55%, 45%) rotate(-15deg);
-  animation: splash 1s ease-in-out infinite;
-}
-
-@keyframes splash {
-  50% { transform: translate(55%, 45%) rotate(-15deg) scale(1.08); }
 }
 
 .press-start {
