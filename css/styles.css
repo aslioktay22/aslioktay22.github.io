@@ -654,6 +654,7 @@ body::after {
 .pixel-button:hover,
 .pixel-button:focus {
   background: var(--pac);
+  color: var(--screen);
 }
 
 .pixel-button:disabled {
