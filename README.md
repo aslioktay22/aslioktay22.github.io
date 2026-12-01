@@ -2,7 +2,7 @@
 
 A retro arcade-style digital hub for my video game research!
 
-**Visit the site:** https://aslioktay22.github.io
+**Visit the site:** www.ashleysarchive.com
 
 ## About
 
