@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#140a0c">
     <title>About The Author | WORKING TITLE</title>
 
     <!-- Fonts -->
@@ -43,7 +44,7 @@
 
         <div class="page-header">
             <h1 class="page-title">PLAYER</h1>
-            <p class="page-intro">About the author.</p>
+            <p class="page-intro">Meet the author</p>
         </div>
 
         <!-- ===== PLAYER CARD ===== -->
@@ -55,7 +56,7 @@
 
             <div class="player-info">
                 <p class="player-name">ASLI OKTAY</p>
-                <p class="player-class">Software Engineering Student</p>
+                <p class="player-class">Software Engineering Student @ UMN</p>
 
                 <dl class="player-stats">
                     <div>
@@ -76,14 +77,17 @@
             <h2>Hi, I'm Asli!</h2>
             <div class="about-text">
                 <p>
-                    I'm from Istanbul, Turkey. I really like to play games, draw, listen to music
+                    Many people call me Ashley or Ash. 
+                    <br>
+                    I'm from Istanbul, Turkey. I like to play games, draw, listen to music
                     and socialize with friends on a daily basis! I'm currently studying Software Engineering
                     major with Cybersecurity and IT Management minors. I aspire to be a Video Game Developer someday!
                     :&#41;
                 </p>
                 <p>
-                    I originally made this website for my Composition II class to showcase my research on <cite>Minecraft</cite>, 
-                    but I decided to turn it into something more permanent.
+                    I originally made this website for my Composition II (Multimedia Research Project) to showcase my research on <cite>Minecraft</cite>, 
+                    but I decided to turn it into something more permanent since I've always wanted to make a website
+                    where I put my knowledge and passion for video games out into the world for others to enjoy!
                 </p>
             </div>
         </section>
@@ -102,7 +106,7 @@
                 </li>
                 <li>
                     <span class="trophy" aria-hidden="true">★</span>
-                    <span><strong>Final Version</strong> Completed WORKING TITLE for Composition II</span>
+                    <span><strong>Final Version</strong> Completed WORKING TITLE for Composition II (December, 2026)</span>
                 </li>
                 <li class="locked">
                     <span class="trophy" aria-hidden="true">🔒</span>
@@ -110,6 +114,52 @@
                 </li>
             </ul>
         </section>
+
+                <!-- ===== ART GALLERY ===== -->
+        <section class="pixel-box">
+            <h2>Digital Art</h2>
+            <p class="gallery-intro">Art is a HUGE part of who I am today,
+                so here are a few of my best drawings. 
+                <br>
+                Click one to see it bigger!</p>
+
+            <div class="gallery-grid art-grid">
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-open">
+                        <img src="images/site/art1.png" alt="A drawing of Sunday from Honkai: Star Rail" loading="lazy">
+                    </button>
+                    <figcaption>Sunday from <cite>Honkai: Star Rail</cite> (2024)</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-open">
+                        <img src="images/site/art2.png" alt="A drawing of Cyno from Genshin Impact" loading="lazy">
+                    </button>
+                    <figcaption>Cyno from <cite>Genshin Impact</cite> (2024)</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-open">
+                        <img src="images/site/art3.png" alt="DESCRIBE DRAWING 1" loading="lazy">
+                    </button>
+                    <figcaption>Arlecchino from <cite>Genshin Impact</cite> (2025)</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-open">
+                        <img src="images/site/art5.png" alt="DESCRIBE DRAWING 1" loading="lazy">
+                    </button>
+                    <figcaption>Adira | <cite>Original Character</cite> (2026)</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <dialog class="lightbox" id="lightbox">
+            <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </dialog>
 
         <!-- ===== SAY HI ===== -->
         <a href="../discussions.html" class="pixel-box discuss-box">
@@ -123,6 +173,8 @@
         <div class="tetris-strip" aria-hidden="true"></div>
         <p>Made with love (and a lot of passion for video games) by Asli Oktay</p>
     </footer>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
