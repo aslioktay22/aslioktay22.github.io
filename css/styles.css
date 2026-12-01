@@ -48,6 +48,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: 64px;  /* room for the fixed nav bar */
   overflow-x: clip;  /* stops anything from causing a sideways scroll */
   display: flex;
   flex-direction: column;  /* lets the footer sit at the bottom on short pages */
@@ -145,8 +146,10 @@ body::after {
    NAV BAR
    ========================================== */
 .navbar {
-  position: sticky;
+  position: fixed; /* so iPhone Safari colors the top bar to match */
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
   display: flex;
   justify-content: space-between;
@@ -1080,6 +1083,10 @@ body::after {
    PHONES
    ========================================== */
 @media (max-width: 600px) {
+  body {
+    padding-top: 57px;  /* the nav bar is shorter on phones */
+  }
+  
   .navbar {
     padding: 10px 14px;
   }
