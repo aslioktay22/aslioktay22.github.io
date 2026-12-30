@@ -13,7 +13,7 @@ Ashley's Archive is where I share research about anything related to video games
 | Level | Title | Status |
 |-------|-------|--------|
 | 01 | *A World That Never Ends: Why Players Keep Coming Back to Minecraft* | Published |
-| 02 | Loot Boxes | Coming soon |
+| 02 | *One More Wish: Loot Boxes* | Published |
 
 ## Pages
 
