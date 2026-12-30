@@ -59,4 +59,4 @@ Ashley's Archive is where I share research about anything related to video games
 
 ## Author
 
-Made with love (and a lot of passion for video games) by Asli Oktay.
+Made with love (and a lot of passion for video games) by Asli Oktay. 
